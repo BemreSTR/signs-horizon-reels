@@ -21,10 +21,13 @@
     "@remotion/noise": "^4.0.528",
     "@remotion/transitions": "^4.0.528",
     "@types/react": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
     "quran-json": "^3.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.528",
+    "three": "^0.188.0",
     "typescript": "^7.0.2"
   }
 }

@@ -35,6 +35,7 @@ npx remotion still src/index.ts E020Cover1 out/test.png --frame=0 --browser-exec
 | E020 | That Bee Is a She (16:68–69, 38 sn, parlak/gündüz, döngü) | seslendirmesiz | `src/e020/` | `tools/e020_audio.py` | `episodes/e020-that-bee-is-a-she.md` (+ sesli sürüm: `tools/e020_voice.py`, `SUFFIX=_voice python3 tools/master.py E020 38.0`) |
 | E021 | She Wished to Be Forgotten (Meryem 3:42 + 19:16–26, 70 sn, gece-altın, döngü) | seslendirmesiz, müzikli | `src/e021/` | `tools/e021_audio.py` | `episodes/e021-she-wished-to-be-forgotten.md` |
 | E022 | The Lion Who Gave Away Her Meal (Said Nursi, Onuncu Söz + Kur'an 17:24, 70 sn, gün batımı→gece, döngü) | seslendirmesiz, müzikli | `src/e022/` | `tools/e022_audio.py` | `episodes/e022-the-lion-who-gave-away-her-meal.md` |
+| E023 | Find One Crack (67:3–4, 40 sn, tek çekim **Three.js**, döngü) | seslendirmesiz, müzikli | `src/e023/` + `tools/e023/` (3B dünya) | `tools/e023_audio.py` | `episodes/e023-find-one-crack.md` |
 
 `src/<id>/` her bölümün sahneleri, zaman çizelgesi (`timeline.ts`), kapakları (`Covers.tsx`); ortak parçalar `src/lib`, `src/components`, `src/brandkit` (marka outro, filigran). Bölüm varlıkları `public/ep/<id>/`.
 
@@ -50,6 +51,8 @@ python3 tools/qa_video.py out/E020_silent.mp4          # bozuk/donuk kare, flaş
 python3 tools/safezone.py out/E020_silent.mp4 4.6 26.5 # x 180–900 yazı sütunu, tam çözünürlük
 node tools/stills.mjs E020Cover1 out/E020 2.4          # tam boyutlu still (kapaklar: 3 bağımsız)
 ```
+
+**Three.js filmi (E023)** — 3B dünya ayrı bir ön render'dır; Remotion yalnız yazı, filigran ve outro ekler: `node tools/e023/plate.mjs film` → `public/ep/e023/plate.mp4` → `tools/render.sh E023`. Ayrıntı: [`episodes/e023-find-one-crack.md`](episodes/e023-find-one-crack.md).
 
 **Seslendirmeli (E015, E019)** — saat ses kelime zamanlarıdır:
 
@@ -71,7 +74,7 @@ python3 tools/master.py E015 49.9      # E019 için: tools/master.py E019 75.6
 
 | Yer | İçerik |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | Çalışma notları ve **E015–E022 dersleri** (en güncel, en kısa kural kaynağı; her bölümden sonra güncellenir) |
+| [`CLAUDE.md`](CLAUDE.md) | Çalışma notları ve **E015–E023 dersleri** (en güncel, en kısa kural kaynağı; her bölümden sonra güncellenir) |
 | [`docs/README.md`](docs/README.md) | Doküman dizini, değişmez ilkeler, eski ↔ yeni düzen eşlemesi |
 | [`docs/08-gorsel-dil.md`](docs/08-gorsel-dil.md) | Görsel dil: renk, tipografi, güvenli alan, ayet sunumu, kapak, filigran |
 | [`docs/09-ses-tasarimi.md`](docs/09-ses-tasarimi.md) | Ses: katmanlar, miks hedefleri (−14 LUFS), eşleme |

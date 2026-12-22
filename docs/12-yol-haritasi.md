@@ -2,9 +2,9 @@
 
 Durum, kararlar ve bölüm kaydı. Yayın sonrası metrikler [growth/metrikler.csv](../growth/metrikler.csv)'de (`python3 tools/growth_report.py` → [growth/rapor.md](../growth/rapor.md)).
 
-> Depo notu: Project'teki sürüm 2026-11-02'de E014'te kalmıştı. E015–E022 satırları depodaki bölüm notlarından eklendi (aşağıda). Güncel bölümler `episodes/` altındadır.
+> Depo notu: Project'teki sürüm 2026-11-02'de E014'te kalmıştı. E015–E023 satırları depodaki bölüm notlarından eklendi (aşağıda). Güncel bölümler `episodes/` altındadır.
 
-**Durum (2026-11-02, sonrası E022'ye kadar işlendi):** Altyapı, araçlar ve bileşen kiti kuruldu; 22 bölüm üretildi. Öncelik: düzenli yayın (hedef günde 2), stok, delil ve karşılaştırmalı din içeriği ([growth/strateji](../growth/strateji.md)). İleride: hafif formatlar (One Word, Read It Again), kanca A/B denemeleri, bir bölümde insan sesi denemesi, başka dillere uyarlama, uzun format derlemeler.
+**Durum (2026-11-02, sonrası E023'e kadar işlendi):** Altyapı, araçlar ve bileşen kiti kuruldu; 23 bölüm üretildi. Öncelik: düzenli yayın (hedef günde 2), stok, delil ve karşılaştırmalı din içeriği ([growth/strateji](../growth/strateji.md)). İleride: hafif formatlar (One Word, Read It Again), kanca A/B denemeleri, bir bölümde insan sesi denemesi, başka dillere uyarlama, uzun format derlemeler.
 
 ## Kararlar
 
@@ -41,5 +41,7 @@ Durum, kararlar ve bölüm kaydı. Yayın sonrası metrikler [growth/metrikler.c
 | 015–019 | bkz. `episodes/e015…e019` notları (E019 = She Who Disputes, 58:1, ElevenLabs sesli) | | | | | | Teslim edildi |
 | 020 | That Bee Is a She (16:68–69) | One Word | 38 s, sessiz, parlak/gündüz, döngülü | – | Bal arısı kesiti metnin arkasında, hex-wipe, kovan petekleri | – | Teslim edildi, commit bdc17b6 |
 | 021 | She Wished to Be Forgotten (Meryem 3:42 + 19:16–26) | Hikâye · dürüst mercek | 70 s, sessiz (müzik/SFX), gece-altın, döngülü | – | Yalnız ışık + hurma, dere, düşen hurmalar; ışık 39–45 sn'de neredeyse söner | – | Teslim edildi (bkz. `episodes/e021-she-wished-to-be-forgotten.md`) |
+| 022 | The Lion Who Gave Away Her Meal (Onuncu Söz + 17:24) | Risale · dürüst mercek | 70 s, sessiz, döngülü | – | Aç aslan, incir, beşik, kanat | – | Teslim edildi |
+| 023 | Find One Crack (67:3–4) | Tefekkür · kozmos | 40 s, sessiz, döngülü | kare 0 | Three.js tek çekim: göz → Dünya → Ay → Satürn → Samanyolu → kozmik ağ → geri göz | – | Teslim edildi (`episodes/e023-find-one-crack.md`) |
 
 Süreler outro dahil saniye. Yeni bölüm eklenirken satır kısa tutulur; ayrıntı bölüm klasöründe.
