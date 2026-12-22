@@ -55,19 +55,20 @@ export const HookTitle: React.FC<{t: number}> = ({t}) => {
       {half('up')}
       {half('down')}
       <Row y={1032} size={S3} color={C.ivory}>IN THE SKY.</Row>
-      {q > 0 ? <Row y={1168 + 14 * (1 - q)} size={S4} color={C.gold400} style={{opacity: q, fontWeight: 600}}>THE QUR’AN DARES YOU.</Row> : null}
+      {q > 0 ? <AbsoluteFill style={{opacity: q, background: 'radial-gradient(ellipse 330px 70px at 540px 1196px, rgba(2,3,8,0.85) 0%, rgba(2,3,8,0) 100%)'}} /> : null}
+      {q > 0 ? <Row y={1168 + 14 * (1 - q)} size={S4} color={C.gold300} style={{opacity: q}}>THE QUR’AN DARES YOU.</Row> : null}
     </AbsoluteFill>
   );
 };
 
 /* ---------------------------------------------------------------- light-travel cards */
-const Light: React.FC<{t: number; at: number; out: number; label: string; n: (p: number) => string; full: string; unit: string; y?: number}> = ({t, at, out, label, n, full, unit, y = 262}) => {
+const Light: React.FC<{t: number; at: number; out: number; label: string; n: (p: number) => string; full: string; unit: string; y?: number; cap?: number}> = ({t, at, out, label, n, full, unit, y = 262, cap = 270}) => {
   if (t < at - 0.02 || t > out + 0.5) return null;
   const o = 1 - ramp(t, out, out + 0.34, EASE.inOut);
   const a = ramp(t, at, at + 0.25, EASE.out);
   const c = ramp(t, at + 0.1, at + 0.6, EASE.out);
   const land = t < at + 0.6 ? 0 : 0.05 * (1 - ramp(t, at + 0.6, at + 0.9, EASE.out));
-  const size = fit(full, 270, '700', 0.01, 700);
+  const size = fit(full, cap, '700', 0.01, 684);
   const u = ramp(t, at + 0.35, at + 0.65, EASE.out);
   return (
     <AbsoluteFill style={{opacity: o, transform: `translateY(${-12 * (1 - o)}px)`}}>
@@ -115,7 +116,7 @@ export const Overlay: React.FC<{t: number}> = ({t}) => (
     <Under t={t} a={8.0} b={9.9} y={24} h={22} k={0.4} />
     <Light t={t} at={CUE.moon} out={CUE.moonOut} label="LIGHT FROM THE MOON:" full="1.3" n={(p) => (1.3 * p).toFixed(1)} unit="SECONDS" />
     <Under t={t} a={10.4} b={12.4} y={24} h={22} k={0.5} />
-    <Light t={t} at={CUE.saturn} out={CUE.saturnOut} label="LIGHT FROM SATURN:" full="80" n={(p) => String(Math.round(80 * p))} unit="MINUTES" y={232} />
+    <Light t={t} at={CUE.saturn} out={CUE.saturnOut} label="LIGHT FROM SATURN:" full="80" n={(p) => String(Math.round(80 * p))} unit="MINUTES" y={196} cap={232} />
     <Under t={t} a={15.0} b={17.7} y={24} h={26} k={0.72} />
     <Light t={t} at={CUE.milky} out={CUE.milkyOut} label="ACROSS THE MILKY WAY:" full="100,000" n={(p) => Math.round(100 * p) + ',000'} unit="YEARS" />
     <Under t={t} a={18.1} b={20.8} y={25} h={26} k={0.6} />
@@ -133,7 +134,7 @@ export const Overlay: React.FC<{t: number}> = ({t}) => (
     <Line t={t} at={CUE.againEn + 0.55} out={CUE.againOut} text="AND AGAIN." y={520 + L2 * 1.14} size={L2} color={C.gold300} {...IT} />
 
     {/* 26.1 - 31.2 · the gaze returns; the pupil closes around the line */}
-    <Under t={t} a={25.95} b={29.0} y={48} h={27} w={76} k={0.82} />
+    <Under t={t} a={25.95} b={29.0} y={48} h={27} w={80} k={0.9} />
     <Arabic t={t} lines={verse.back.lines} at={CUE.back} out={CUE.backOut} top={672} size={92} />
     <Line t={t} at={CUE.backEn} out={CUE.backOut} text="YOUR SIGHT" y={942} size={L3} {...IT} />
     <Line t={t} at={CUE.backEn + 0.4} out={CUE.backOut} text="COMES BACK TO YOU" y={942 + L3 * 1.2} size={L3} {...IT} />

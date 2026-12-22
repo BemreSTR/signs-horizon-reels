@@ -68,3 +68,6 @@ tools/render.sh E023 && PYTHONPATH=tools python3 tools/e023_audio.py && python3 
 node tools/e023/plate.mjs stills /tmp/s 5.6 24.5  # tek kareler (hızlı deneme: --scale=0.4 --sub=2)
 ```
 Dokular `public/ep/e023/` içinde hazır. Sıfırdan: `iris.c`, `galaxy.c`, `nbody.py`, sonra `prep.py` (indirilen haritalardan). Kamera ve zaman: `tools/e023/world/path.js`; gölgelendiriciler `glsl.js`; sahne `main.js`. Yazılar: `src/e023/`. Zamanlar üç yerde aynıdır: `path.js`, `src/e023/timeline.ts`, `tools/e023_audio.py`.
+
+## Ölçüm (22 Ara 2026)
+`out/E023.mp4` 1080×1920, 30 fps, 40,0 sn; −14,0 LUFS, tepe −1,1 dBTP, LRA 6,0. `qa_video.py`: donuk kare yok; >%60 parlak kare yok; 1 sn'de en çok 2 büyük parlaklık dönüşü; döngü dikişi 3,45 (tipik kare farkı 3,38). "Siyah kare" uyarıları yıldızlı boşluktur (7,6–8,1 ve 10,2. sn). Yazılar x 181–897 içinde. İlk render'da bulunup düzeltilenler: 9,63'te tek karelik Ay sıçraması (kalkış eğrisi 5,6 → 9), dönüş bölümünde ışık çakması (kare ortalamasına göre pozlama sınırlayıcı), Remotion'ın video önbelleği yüzünden bellek taşması (`render.sh` artık sınırlar).

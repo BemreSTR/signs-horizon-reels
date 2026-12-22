@@ -196,7 +196,7 @@ mix = MIX + np.stack([fftconvolve(REV[c], I[c])[:N] for c in range(2)])
 mix = np.stack([hp(mix[c], 30, 2) for c in range(2)])
 m0 = pyln.Meter(SR); mix = mix * db(-14.5 - m0.integrated_loudness(mix.T))
 pk = np.abs(mix).max(0); win = int(0.005 * SR)
-mix = mix * np.minimum(1, db(-1.6) / np.maximum(uniform_filter1d(maximum_filter1d(pk, win), win), 1e-9))[None, :]
+mix = mix * np.minimum(1, db(-3.8) / np.maximum(uniform_filter1d(maximum_filter1d(pk, win), win), 1e-9))[None, :]
 f = int(0.004 * SR); mix[:, :f] *= np.linspace(0, 1, f); mix[:, -f:] *= np.linspace(1, 0, f)
 os.makedirs('timing', exist_ok=True)
 sf.write('timing/mix.wav', mix.T.astype(np.float32), SR, subtype='FLOAT')

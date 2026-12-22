@@ -67,3 +67,16 @@
 - Ses: olay çizelgesini (MILK, THREADS) ses betiğinde aynen yinele; müzik kutusu ninnisi gibi melodik katmanı sahnenin süresine (beşik 23,4–28,0) yasla, ilk 2,9 sn minör → hediyeden sonra majör üçlü. Premix −14,6 LUFS, master −14,0/TP −1,0. `tools/master.py E022 70.0`: ikinci argüman toplam süre (içerik + outro); 67.0 verilirse video outro'suz 67 sn'de kesilir.
 - Teslim öncesi: `safezone.py` küçük puntolu çipte bile 9 px taştı (size 21 → 19); uzun çipleri `fit` ile ya da ≤ 19 px yap. Kare başına centroid ölçümünde pencereyi satır girişlerinden ≥ 1 sn sonra aç (stagger fade-in 0,03 s/harf), yoksa yanlış "titreme" ölçülür.
 - Arka plan render'i: `cmd &` kabuk çağrısı bitince bile süreç yaşadı, ama bildirim "tamamlandı" der; gerçek bitiş `Encoded N/N` + log'daki `EXIT 0` satırıdır.
+
+## Dersler (E023, Three.js tek çekim)
+- 3B film ayrı bir ön render'dır (`tools/e023/plate.mjs`: esbuild + puppeteer + ffmpeg, 60 karelik parçalar); Remotion yalnız yazıyı bindirir. Yazı değişince 3B yeniden çizilmez. Dünya değişince etkilenen `out/e023/seg/*.mp4` parçasını sil, gerisi kalır.
+- GPU yokken `--use-angle=swiftshader` burada llvmpipe'a düştü ve hızlı çıktı: tam ekran 8 oktav gürültü 80 ms, 800 bin nokta 240 ms. Pahalı olan doku okumasıdır (12 okuma 240 ms), matematik ucuz: ağır deseni önceden C ile pişir (iris, galaksi, N-cisim), ışığı gölgelendiricide hesapla.
+- Hareket bulanıklığı = kare başına 3–20 alt kare; sayıyı deklanşör açıkken kayan piksele göre seç (~13 px/alt kare), yoksa hızlı dönüşte hayalet çizgiler çıkar. Yıldızları nokta değil, deklanşör boyunca uzanan şerit çiz; parlaklığı toplam yola göre artır, yoksa hızlı dönüş kapkara olur.
+- "Sonsuz uzaklaşma": her cisme yaklaşma/ayrılma lojistik eğriyle (üstel mesafe), uzaklıklar logaritmik anahtar karelerle (pchip). Cismi kadrajda tutan sapma açısı, cismin açısal çapıyla ölçeklenmeli; yoksa uzaktayken kadraj dışında kalır.
+- Dalış geçişinde üstte kalan katmanın (kornea parlaması) toplamalı ışığını geçiş bitmeden sıfırla; yoksa katman kapanınca siyah seviye sıçrar.
+- Şablon dizgesindeki GLSL'e `//` yorumu ekleme: aynı satırdaki kodu yutar. Gölgelendirici hatası render'ı artık durdurur (`onShaderError`).
+- Önce çeyrek boy animatik (`--scale=0.25 --sub=2`, ~5 dk) ve 0,5 sn'de bir karelik pafta; kurgu orada düzeltilir, tam boy render bir kez alınır.
+- Kozmik ağ: parçacıkları yoğunluğun tersiyle seyrelt (ρ^-0,3), yoksa yalnız kümeler görünür; lif hissi için ayrıca ~2 Mpc'lik yumuşak çekirdeklerle düşük çözünürlüklü parıltı katmanı.
+- Ham GitHub bağlantısı 130 baytlık metin döndürürse dosya LFS'tedir: `media.githubusercontent.com/media/...` kullan. Lisansı bölüm notuna yaz (Solar System Scope CC BY 4.0, HYG CC BY-SA 4.0).
+- Render sonrası parlaklık serisine bak (`qa_video.py` "largest luminance jumps"): tek karelik 45 birimlik sıçrama, gözden kaçan sert geçişi ele verdi. Hızlı dünya geçişlerinde kare ortalamasına göre pozlama sınırlayıcı kullan (ışık çakmasın).
+- `OffthreadVideo` önbelleği 7 GB makinede render'ı öldürdü; `render.sh` 350 MB ile sınırlar (`VIDEO_CACHE`). AAC tepe değeri ~0,7 dB yükseltir: premix sınırı −3,8 dB.

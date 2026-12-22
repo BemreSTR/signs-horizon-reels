@@ -17,7 +17,7 @@ export const CUE = {
   hookOut: 3.05,
   look: 4.3, lookEn: 5.0, lookOut: 7.35, // 67:3
   moon: 8.05, moonOut: 10.0,
-  saturn: 10.5, saturnOut: 12.45,
+  saturn: 10.5, saturnOut: 12.2,
   milky: 15.1, milkyOut: 17.8,
   far: 18.2, farOut: 20.85,
   dot: 21.15, dotOut: 23.0,

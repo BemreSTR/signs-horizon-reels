@@ -108,7 +108,7 @@ export const camera = (s) => {
   // solar pose
   let P, Q; const E = earthPose(s), M = moonPose(s), S = satPose(s);
   if (s < 8.9) { const k = hop((s - 7.3) / (8.5 - 7.3), 5.4); P = M.p.clone().lerp(E.p, k); Q = moonPose(s, s < 8.5 ? P : null).q.slerp(E.q, 1 - sss(7.15, 7.95, s)); if (s < 7.3) { P = E.p; } }
-  else { const k = hop((s - 9.65) / (11.05 - 9.65), 5.6); P = S.p.clone().lerp(M.p, k); if (s < 9.65) P = M.p; Q = satPose(s, s < 11.05 ? P : null).q.slerp(M.q, 1 - sss(9.55, 10.3, s)); }
+  else { const k = hop((s - 9.55) / (11.05 - 9.55), 9.0); P = S.p.clone().lerp(M.p, k); if (s < 9.55) P = M.p; Q = satPose(s, s < 11.05 ? P : null).q.slerp(M.q, 1 - sss(9.55, 10.3, s)); }
   o.pos = P; o.qLocal = Q;
   // galactic pose
   const Qh = QL2G.clone().multiply(Q); const D = dist(s), v = vdir(s);
