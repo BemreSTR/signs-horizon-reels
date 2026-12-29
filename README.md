@@ -74,6 +74,7 @@ python3 tools/master.py E015 49.9      # E019 için: tools/master.py E019 75.6
 
 | Yer | İçerik |
 |---|---|
+| [`AGENTS.md`](AGENTS.md) | **Buradan başla:** hangi yapay zekâ ajanı olursa olsun okuma sırası, çalışma tercihleri, depoda olmayanlar |
 | [`CLAUDE.md`](CLAUDE.md) | Çalışma notları ve **E015–E023 dersleri** (en güncel, en kısa kural kaynağı; her bölümden sonra güncellenir) |
 | [`docs/README.md`](docs/README.md) | Doküman dizini, değişmez ilkeler, eski ↔ yeni düzen eşlemesi |
 | [`docs/08-gorsel-dil.md`](docs/08-gorsel-dil.md) | Görsel dil: renk, tipografi, güvenli alan, ayet sunumu, kapak, filigran |

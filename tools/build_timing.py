@@ -1,8 +1,8 @@
 """Word timings -> words.json / cues.json / pauses.json / captions.srt (E015).
 Source: pocketsphinx forced alignment (timing/align_raw.json), snapped to ffmpeg silencedetect boundaries (H69-style check)."""
-import json, re, subprocess, math, glob
+import json, os, re, subprocess
 FPS = 30
-MP3 = glob.glob('/mnt/user-data/attachments/*/31c7352b-*.mp3')[0]
+MP3 = os.environ.get('VOICE', 'public/ep/e015/voice.mp3')
 al = json.load(open('timing/align_raw.json'))
 dur = float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',MP3]).decode())
 out = subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',MP3,'-af','silencedetect=noise=-38dB:d=0.12','-f','null','-'],capture_output=True,text=True).stderr

@@ -1,4 +1,5 @@
 # Çalışma notları
+- Çalışma tercihleri ve depoda olmayanlar: [`AGENTS.md`](AGENTS.md) (her ajan, Claude dahil, önce onu okur).
 - Konuşma Türkçe; videodaki metin ve ses İngilizce. Kurallar `docs/` (ve `growth/`) altında; dizin: `docs/README.md`. Yeni bölümden önce `docs/13-hatalar-ve-dersler.md` ön kontrolü + aşağıdaki dersler okunur; burada tekrarlama.
 - **Depo = kaynak gerçek.** Claude Project (`signs-in-the-horizon`) kopyadır. Her bölüm bitince AYNI commit'te: kod, `public/ep/<id>/`, `tools/eNNN_audio.py`, `episodes/<id>.md`, bu dosyaya dersler, README bölüm tablosu, `docs/05` + `docs/12` kayıtları, yeni sabit kural varsa ilgili `docs/` dosyası; sonra push, sonra Project kopyalarını güncelle. Yeni bağımlılık → `package.json` / `requirements.txt`. Yeni makinede çalışmayacak mutlak yol/ortam varsayımı yazma (`CHROME`, `SCRATCH` ortam değişkenleri).
 - Cue zamanları `public/ep/<id>/cues.json` (ses ana saat). Animasyon yalnızca kare/zamandan türer (CSS geçişi yok).

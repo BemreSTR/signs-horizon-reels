@@ -2,7 +2,7 @@
 
 Yapılan bölümler, seriler, aday konular ve kullanılmayacaklar tek tabloda. Konu seçimi (K0) buradan yapılır; yayın verisine göre öncelik: [growth/strateji §4](../growth/strateji.md#4-i̇çerik-hatları).
 
-> Depo notu: Bu tablo Project'ten alındığı hâliyle E014'te (2026-11-02) bitiyor. **E015–E023 bu depodadır** ve `episodes/` altındaki bölüm notlarında kayıtlıdır; sıradaki güncellemede aşağıdaki "Yapılanlar" tablosuna eklenmeli. `episodes/adaylar/` klasörü bu depoda yoktur (eski depoda kaldı); aday dosya bağlantıları bu yüzden kırıktır, yalnızca konu fikri olarak oku.
+> Depo notu: E001–E014 kaynakları ve `episodes/adaylar/` klasörü eski depoda kaldı; E015'ten sonrası bu depodadır (`episodes/`). Aday tablosu yalnızca konu fikridir.
 
 > **Aday dosyaları doğrulanmamış taslaktır** (`episodes/adaylar/`). İçlerinde elle yazılmış Arapça, kaynaksız sayı ve "science proves" dili olabilir; ekrana "telemetri" yazıları (ör. `MATCH 0/16`) önerenler H73 ve H80'e aykırıdır. Bir aday seçilince araştırma sıfırdan, birincil kaynaktan yapılır ve K1'de `dogruluk-denetcisi`'nden geçer. Adaylardaki ses notları ("müzik yok" vb.) eskidir; geçerli kural [09](09-ses-tasarimi.md).
 
@@ -24,7 +24,15 @@ Yapılan bölümler, seriler, aday konular ve kullanılmayacaklar tek tabloda. K
 | 012 | The Challenge: Necran heyeti ve mübâhele | 3:59–64 · Buhârî 4380 · Müslim 2404 | Delil + Kitap köprüsü |
 | 013 | The Mirror: Âyetü'l-Kürsî'nin halka yapısı | 2:255 · 2:143 | Delil (yapı) |
 | 014 | Where Are the Bodies?: kâinatın temizlikçileri ve el-Kuddûs (Kuddûs 1) | 51:48 · 59:23 · 30. Lem'a | Delil · Risale |
-| 015–023 | → `episodes/` (E019 "She Who Disputes" 58:1; E020 "That Bee Is a She" 16:68–69; E021 "She Wished to Be Forgotten" 3:42 + 19:16–26; E022 "The Lion Who Gave Away Her Meal" Risale-i Nur Onuncu Söz + 17:24; E023 "Find One Crack" 67:3–4) | | |
+| 015 | The Open Check: Ebû Leheb ve açık çek | 111:3 | Delil |
+| 016 | The Pomegranate Problem | Sözler, 22. Söz · 39:62 | Delil · Risale |
+| 017 | The Two Rats: kuyu ve iki fare | Sözler, 8. Söz | Risale · tefekkür |
+| 018 | The Emperor's Questions: Herakleios'un sorguları | Buhârî 7 | Delil + Kitap köprüsü |
+| 019 | She Who Disputes: Hevle bint Sa'lebe | 58:1–4 | Hikâye |
+| 020 | That Bee Is a She | 16:68–69 | One Word |
+| 021 | She Wished to Be Forgotten: Meryem | 3:42 · 19:16–26 | Hikâye |
+| 022 | The Lion Who Gave Away Her Meal | Sözler, 10. Söz · 17:24 | Risale |
+| 023 | Find One Crack | 67:3–4 | Tefekkür · kozmos |
 
 ## Seriler
 
@@ -45,8 +53,8 @@ Durum: **hazır** = sıradaki iyi aday · **düzelt** = bilinen bir hata var, ar
 | Konu | Ayet / kaynak | Hat | Durum ve not |
 |---|---|---|---|
 | The Rebuke: kendini azarlayan kitap | 80:1–10 | Delil | düzelt: Âişe'nin "bir şey gizleseydi" sözü Müslim 177'de 33:37 için geçer, Abese için değil |
-| Herakleios'un Ebû Süfyân'ı sorgulaması | Buhârî 7 · 6:33 | Delil + Kitap köprüsü | hazır: sahih, Hristiyan imparator, düşmanın tanıklığı |
-| Ebû Leheb: on yıllık açık çek | 111 · Buhârî 4971 | Delil | düzelt: oğulları ve Hâlid onun ölümünden (624) sonra Müslüman oldu |
+| Herakleios'un Ebû Süfyân'ı sorgulaması | Buhârî 7 · 6:33 | Delil + Kitap köprüsü | **E018 olarak yapıldı** (`episodes/e018-the-emperors-questions.md`) |
+| Ebû Leheb: on yıllık açık çek | 111 · Buhârî 4971 | Delil | **E015 olarak yapıldı** (`episodes/e015-the-open-check.md`) |
 | Güneş tutulması ve İbrahim'in vefatı | Buhârî ve Müslim Küsûf | Delil | düzelt: "tutulma hattı Medine üzerinden" doğrulanmadı |
 | İfk: bir ay gelmeyen vahiy | 24:11 · Buhârî 4750 | Delil | hazır; "nörobilim" çerçevesi kullanılmaz |
 | Kisrâ'nın yırttığı mektup | Buhârî 4424 | Delil | düzelt: Sâsânîlerin sonu 651 (≈23 yıl sonra); dakika kesinliği uydurma |
